@@ -8,13 +8,16 @@ build/
 dist/
 *.egg-info/
 .eggs/
-# Python environment files
+# Python env files
 *.env
-# VS Code settings
-.vscode/
 # Flask instance folder (secrets)
 instance/
+# VS Code settings
+.vscode/
 # Pytest cache
 .pytest_cache/
 # Editor swap files
 *.swp
+# OS files
+Thumbs.db
+.DS_Store
