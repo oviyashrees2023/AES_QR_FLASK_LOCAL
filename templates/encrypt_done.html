@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h4>Share Created</h4>
+  <p>QR generated. Download or scan it to allow recipient to decrypt.</p>
+  <img src="{{ url_for('static', filename='qrs/' + qr_path) }}" width="320" alt="QR"><br><br>
+  <a class="btn btn-outline-primary" href="{{ url_for('static', filename='qrs/' + qr_path) }}" download>Download QR</a>
+  <hr>
+  <p>Token (copy if needed):</p>
+  <pre style="white-space: pre-wrap;">{{ token }}</pre>
+</div>
+{% endblock %}

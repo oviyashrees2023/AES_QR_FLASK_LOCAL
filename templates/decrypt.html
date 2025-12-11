@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h4>Decrypt</h4>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-2">
+      <label>Upload QR image (or paste token below)</label>
+      <input type="file" name="qr_image" class="form-control">
+    </div>
+
+    <div class="mb-2">
+      <label>OR paste token</label>
+      <textarea name="token_text" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-2">
+      <label>Your private-key password</label>
+      <input type="password" class="form-control" name="priv_password" required>
+    </div>
+
+    <button class="btn btn-primary">Decrypt</button>
+  </form>
+
+  <hr>
+  <h5>Live scan (webcam)</h5>
+  <p>Click to open your webcam, point at QR, it will decode and paste to token input.</p>
+  <button id="openCam" class="btn btn-secondary">Open Camera</button>
+  <video id="video" width="320" height="240" autoplay style="display:none;"></video>
+  <script>
+    const openBtn = document.getElementById('openCam');
+    const video = document.getElementById('video');
+    const tokenArea = document.querySelector('textarea[name="token_text"]');
+
+    openBtn.addEventListener('click', async () => {
+      if (video.style.display === 'none') {
+        video.style.display = 'block';
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        // send frames to server every 800ms
+        window.decodeInterval = setInterval(async () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+          canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+          const data = canvas.toDataURL('image/png');
+          const res = await fetch('/decode_frame', { method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ image: data }) });
+          const j = await res.json();
+          if (j.ok) {
+            tokenArea.value = j.token;
+            // stop
+            stream.getTracks().forEach(t => t.stop());
+            clearInterval(window.decodeInterval);
+            video.style.display = 'none';
+          }
+        }, 800);
+      }
+    });
+  </script>
+
+  {% if decrypted_text %}
+    <hr><h5>Decrypted Text</h5><pre>{{ decrypted_text }}</pre>
+  {% endif %}
+</div>
+{% endblock %}

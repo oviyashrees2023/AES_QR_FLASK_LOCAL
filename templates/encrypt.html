@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h4>Encrypt & Share</h4>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-2">
+      <label>Recipient</label>
+      <select name="recipient_id" class="form-control" required>
+        {% for u in users %}
+          <option value="{{ u.id }}">{{ u.username }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-2">
+      <label>Enter Text (optional)</label>
+      <textarea name="text_data" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="mb-2">
+      <label>Upload File (optional)</label>
+      <input type="file" name="file" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Expiry (hours)</label>
+      <input type="number" class="form-control" name="expiry_hours" value="{{ config.DEFAULT_EXPIRY_HOURS }}">
+    </div>
+    <button class="btn btn-success">Encrypt & Generate QR</button>
+  </form>
+</div>
+{% endblock %}

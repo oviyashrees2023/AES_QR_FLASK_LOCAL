@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3>Welcome to SecureShare+</h3>
+  <p>Local secure sharing (RSA+AES) with QR distribution, webcam scanning and logging.</p>
+  <a class="btn btn-primary" href="{{ url_for('register') }}">Register</a>
+  <a class="btn btn-secondary" href="{{ url_for('login') }}">Login</a>
+</div>
+{% endblock %}

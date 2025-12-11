@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h4>Decryption Result</h4>
+  {% if decrypted_text %}
+    <div class="mb-3">
+      <label class="form-label">Decrypted Text</label>
+      <textarea class="form-control" rows="8" id="decryptedText" readonly>{{ decrypted_text }}</textarea>
+    </div>
+    <div class="mb-3">
+      <button class="btn btn-primary" id="copyBtn">Copy Text</button>
+      {% if file_url %}
+        <a class="btn btn-success" href="{{ file_url }}" download="{{ filename }}">Download Attached File</a>
+      {% endif %}
+      <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+  {% else %}
+    <div class="alert alert-warning">No decrypted content available.</div>
+    <a class="btn btn-secondary" href="{{ url_for('decrypt') }}">Try Again</a>
+  {% endif %}
+
+  {% if meta %}
+    <hr>
+    <h6>Details</h6>
+    <ul>
+      {% for k,v in meta.items() %}
+        <li><strong>{{ k }}:</strong> {{ v }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+
+<script>
+  document.getElementById('copyBtn')?.addEventListener('click', async () => {
+    const txt = document.getElementById('decryptedText').value;
+    try {
+      await navigator.clipboard.writeText(txt);
+      alert('Copied to clipboard');
+    } catch (e) {
+      // fallback
+      const ta = document.getElementById('decryptedText');
+      ta.select();
+      document.execCommand('copy');
+      alert('Copied to clipboard');
+    }
+  });
+</script>
+{% endblock %}

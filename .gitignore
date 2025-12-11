@@ -1,0 +1,20 @@
+﻿# Virtual environment
+venv/
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+# Python environment files
+*.env
+# VS Code settings
+.vscode/
+# Flask instance folder (secrets)
+instance/
+# Pytest cache
+.pytest_cache/
+# Editor swap files
+*.swp
